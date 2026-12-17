@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UnKnoWn's Models</title>
+<meta name="claude:search" content="A professional 3D artist website for game-ready models. Visitors choose their engine, Roblox Studio, Unity, Unreal Engine or another tool, and see the file formats and setup they will get, then browse a filterable gallery, compare renders with wireframes and order through a commission form. Dark sci-fi studio look with glowing cyan accents and smooth animations.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080b0e;--bg2:#0d1216;--pan:#121920;--pan2:#17202a;--line:#222d36;--ink:#e8eff4;--soft:#9fb0bc;--mute:#6f808c;--a:#8ff0ff;--ai:#051316;--glow:rgba(143,240,255,.35)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.4vw,50px)}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--a)}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+.band{padding-block:clamp(56px,8vw,112px);padding-left:max(5vw,16px);padding-right:max(5vw,16px);position:relative}
+.in{max-width:1240px;margin:0 auto;position:relative}
+.eye{font-family:"Chakra Petch",Inter,Arial,sans-serif;color:var(--a);font-size:15px;font-weight:500;margin:0 0 14px;display:flex;align-items:center;gap:12px}
+.eye::before{content:"";width:34px;height:2px;background:var(--a);box-shadow:0 0 10px var(--a)}
+.lead{color:var(--soft);max-width:62ch;margin:14px 0 0;font-size:17px}
+
+/* backdrop grid */
+.grid-bg{position:fixed;inset:0;pointer-events:none;z-index:-1;background:
+ radial-gradient(60% 50% at 70% 20%,rgba(143,240,255,.08),transparent 70%),
+ linear-gradient(rgba(143,240,255,.045) 1px,transparent 1px) 0 0/56px 56px,
+ linear-gradient(90deg,rgba(143,240,255,.045) 1px,transparent 1px) 0 0/56px 56px;
+ mask-image:linear-gradient(#000 0,#000 50%,transparent 100%)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);background:rgba(8,11,14,.78);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .logo{display:flex;align-items:center}
+nav .logo img{height:38px;width:auto}
+nav .links{margin-left:auto;display:flex;gap:4px;align-items:center}
+nav .links a{color:var(--soft);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;white-space:nowrap}
+nav .links a:hover{color:var(--ink);background:var(--pan)}
+nav .links a.cta{background:var(--a);color:var(--ai);font-weight:600;padding:10px 16px;box-shadow:0 0 22px var(--glow)}
+@media(max-width:720px){nav .links a:not(.cta){display:none}}
+
+/* hero */
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(42px,6vw,76px)}
+.hero h1 span{color:var(--a);text-shadow:0 0 30px var(--glow)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--pan);transition:transform .2s,box-shadow .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--a)}
+.btn.p{background:var(--a);color:var(--ai);border-color:var(--a);box-shadow:0 0 28px var(--glow)}
+.figs{display:flex;flex-wrap:wrap;gap:34px;margin-top:36px}
+.figs b{display:block;font-family:"Chakra Petch",Inter,Arial,sans-serif;font-size:30px;color:var(--ink);line-height:1}
+.figs span{color:var(--mute);font-size:14px}
+.stage{position:relative}
+.cmp{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;background:#15191d;box-shadow:0 40px 100px -40px rgba(0,0,0,.9),0 0 60px -20px var(--glow);user-select:none;touch-action:pan-y}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .top{clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:var(--a);box-shadow:0 0 14px var(--a);pointer-events:none}
+.cmp .bar::after{content:"⟷";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid var(--a);background:rgba(5,19,22,.8);display:grid;place-items:center;color:var(--a);font-size:18px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp .lb{position:absolute;bottom:14px;padding:5px 11px;border-radius:8px;background:rgba(5,9,12,.75);color:#e8eff4;font-size:13px;pointer-events:none}
+.cmp .l1{left:14px}.cmp .l2{right:14px}
+.corner{position:absolute;inset:12px;pointer-events:none;background:
+linear-gradient(var(--a),var(--a)) top left/20px 2px,linear-gradient(var(--a),var(--a)) top left/2px 20px,
+linear-gradient(var(--a),var(--a)) top right/20px 2px,linear-gradient(var(--a),var(--a)) top right/2px 20px,
+linear-gradient(var(--a),var(--a)) bottom left/20px 2px,linear-gradient(var(--a),var(--a)) bottom left/2px 20px,
+linear-gradient(var(--a),var(--a)) bottom right/20px 2px,linear-gradient(var(--a),var(--a)) bottom right/2px 20px;background-repeat:no-repeat}
+.scan{position:absolute;left:0;right:0;height:120px;top:-120px;background:linear-gradient(transparent,rgba(143,240,255,.12),transparent);pointer-events:none;animation:scan 5s linear infinite}
+@keyframes scan{to{transform:translateY(calc(100% + 900px))}}
+.cap{color:var(--mute);font-size:14px;margin-top:12px}
+@media(max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+
+/* engines */
+.engines{background:var(--bg2);border-block:1px solid var(--line)}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:30px}
+@media(max-width:720px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tab{position:relative;text-align:left;padding:18px 18px 16px;border-radius:14px;border:1px solid var(--line);background:var(--pan);min-height:96px;transition:border-color .25s,background .25s,transform .25s}
+.tab:hover{transform:translateY(-2px)}
+.tab b{display:block;font-family:"Chakra Petch",Inter,Arial,sans-serif;font-size:20px}
+.tab span{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.tab[aria-selected=true]{border-color:var(--a);background:linear-gradient(180deg,rgba(143,240,255,.12),var(--pan));box-shadow:0 0 0 1px var(--a),0 18px 50px -24px var(--a)}
+.tab i{position:absolute;top:16px;right:16px;width:12px;height:12px;border-radius:50%;border:2px solid var(--line)}
+.tab[aria-selected=true] i{background:var(--a);border-color:var(--a);box-shadow:0 0 12px var(--a)}
+.panel{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;margin-top:22px}
+@media(max-width:860px){.panel{grid-template-columns:minmax(0,1fr)}}
+.box{border:1px solid var(--line);border-radius:18px;background:var(--pan);padding:clamp(20px,3vw,32px)}
+.box h3{font-size:28px}
+.box .sub{color:var(--soft);margin:8px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{font-family:"Chakra Petch",Inter,Arial,sans-serif;font-size:15px;padding:6px 12px;border-radius:8px;border:1px solid var(--a);color:var(--a);background:rgba(143,240,255,.06)}
+.list{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.list li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;color:var(--soft)}
+.list li::before{content:"";width:10px;height:10px;margin:8px 0 0 6px;transform:rotate(45deg);background:var(--a);box-shadow:0 0 8px var(--a)}
+.spec{display:grid;gap:0;margin:0}
+.spec div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.spec div:last-child{border-bottom:0}
+.spec dt{color:var(--mute);font-size:14px}
+.spec dd{margin:0;font-weight:500}
+.box .btn{margin-top:22px}
+
+/* work */
+.chipbar{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0}
+.chipbar button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--pan)}
+.chipbar button[aria-pressed=true]{background:var(--a);color:var(--ai);border-color:var(--a)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px}
+.card{position:relative;text-align:left;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--pan);transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,border-color .3s}
+.card:hover{transform:translateY(-6px);border-color:var(--a);box-shadow:0 24px 60px -28px var(--a)}
+.card .im{overflow:hidden;aspect-ratio:16/10}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:scale(1.06)}
+.card .t{padding:14px 16px 16px}
+.card h3{font-size:20px}
+.card p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.card .n{position:absolute;top:10px;right:10px;font-size:12px;padding:4px 9px;border-radius:7px;background:rgba(5,9,12,.75);color:#e8eff4}
+.note{margin-top:24px;padding:14px 18px;border-left:3px solid var(--a);background:var(--pan);border-radius:0 12px 12px 0;color:var(--soft);font-size:15px;max-width:84ch}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px;counter-reset:s}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--pan);position:relative;overflow:hidden}
+.step b{font-family:"Chakra Petch",Inter,Arial,sans-serif;font-size:48px;color:var(--a);line-height:1;display:block;text-shadow:0 0 24px var(--glow)}
+.step h3{font-size:22px;margin-top:14px}
+.step p{margin:8px 0 0;color:var(--soft);font-size:15px}
+
+/* packages */
+.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+@media(max-width:860px){.packs{grid-template-columns:minmax(0,1fr)}}
+.pack{padding:28px;border:1px solid var(--line);border-radius:18px;background:var(--pan);display:flex;flex-direction:column}
+.pack.hi{border-color:var(--a);box-shadow:0 0 0 1px var(--a),0 30px 80px -40px var(--a)}
+.pack .tag{align-self:flex-start;font-size:12px;padding:3px 10px;border-radius:6px;background:var(--a);color:var(--ai);font-weight:600;margin-bottom:12px}
+.pack h3{font-size:24px}
+.pack .pr{font-family:"Chakra Petch",Inter,Arial,sans-serif;font-size:52px;font-weight:700;color:var(--a);line-height:1;margin:14px 0 2px}
+.pack .d{color:var(--mute);font-size:14px}
+.pack ul{margin:16px 0 0;padding-left:18px;color:var(--soft)}
+.pack li{margin:5px 0}
+
+/* order */
+.order .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:center}
+@media(max-width:860px){.order .in{grid-template-columns:minmax(0,1fr)}}
+.order .shot{border-radius:18px;border:1px solid var(--line);overflow:hidden;box-shadow:0 0 70px -24px var(--glow)}
+.ids{display:flex;flex-wrap:wrap;gap:34px;margin-top:28px}
+.ids b{display:block;font-family:"Chakra Petch",Inter,Arial,sans-serif;font-size:22px;color:var(--a)}
+.ids span{color:var(--mute);font-size:13px}
+footer{padding:26px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+footer img{height:28px;width:auto}
+
+/* viewer */
+dialog{border:0;padding:0;background:transparent;max-width:min(1160px,94vw);width:100%;color:#e8eff4}
+dialog::backdrop{background:rgba(2,4,6,.88);backdrop-filter:blur(6px)}
+.vw{background:#0e1418;border:1px solid #24303a;border-radius:16px;overflow:hidden}
+.vw .stage2{position:relative;background:#15191d}
+.vw .stage2 img{width:100%;aspect-ratio:16/9;object-fit:contain}
+.vw .nv{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid #3a4651;background:rgba(5,9,12,.75);font-size:22px}
+.vw .pv{left:12px}.vw .nx{right:12px}
+.vw .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:10px;border:1px solid #3a4651;background:rgba(5,9,12,.75);font-size:18px}
+.vw .info{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:18px 20px}
+.vw h3{font-size:24px}
+.vw p{margin:6px 0 0;color:var(--soft);max-width:70ch}
+.th{display:flex;gap:8px;overflow-x:auto;padding:0 20px 18px}
+.th button{flex:none;width:96px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:none}
+.th button[aria-current=true]{border-color:var(--a)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<nav>
+  <a class="logo" href="#top" aria-label="UnKnoWn's Models home"><img src="img/logo.png" alt="UnKnoWn" width="1427" height="470"></a>
+  <div class="links"><a href="#engines">Engines</a><a href="#work">Work</a><a href="#process">Process</a><a href="#packages">Prices</a><a class="cta" id="navOrder" href="#order">Order</a></div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="in">
+    <div>
+      <p class="eye h-a">3D models for games</p>
+      <h1 class="h-a">UnKnoWn's <span>Models</span></h1>
+      <p class="lead h-a">Game-ready props and machinery modeled in Blender and delivered ready for your engine: Roblox Studio, Unity, Unreal Engine or anything else that reads FBX, OBJ or glTF.</p>
+      <div class="btns h-a"><a class="btn p" href="#engines">Choose your engine</a><a class="btn" href="#work">See the work</a></div>
+      <div class="figs h-a"><div><b>8</b><span>portfolio models</span></div><div><b>4</b><span>engine setups</span></div><div><b>2–4 days</b><span>typical prop</span></div></div>
+    </div>
+    <div class="stage h-b">
+      <div class="cmp" id="c1" style="--x:52%">
+        <img src="img/BulkheadLamp_03_Wireframe.jpg" alt="Bulkhead lamp wireframe">
+        <img class="top" src="img/BulkheadLamp_01_Hero.jpg" alt="Bulkhead lamp final render">
+        <div class="scan"></div><div class="bar"></div><div class="corner"></div>
+        <span class="lb l1">Wireframe</span><span class="lb l2">Final render</span>
+        <input type="range" id="r1" min="0" max="100" value="52" aria-label="Compare wireframe and final render">
+      </div>
+      <p class="cap">Drag across the lamp to see the clean topology under the finished render.</p>
+    </div>
+  </div>
+</header>
+
+<section class="band engines" id="engines">
+  <div class="in">
+    <p class="eye">Pick your engine</p>
+    <h2>Delivered ready for your tool</h2>
+    <p class="lead">Every model is built once in Blender, then exported and set up for the engine you use. Choose yours to see exactly what you get.</p>
+    <div class="tabs" role="tablist" aria-label="Game engine" id="tabs"></div>
+    <div class="panel" id="panel" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="in">
+    <p class="eye">Portfolio</p>
+    <h2>Recent models</h2>
+    <p class="lead">Click any model to open every angle, close-up and wireframe.</p>
+    <div class="chipbar" id="chips"></div>
+    <div class="gallery" id="grid"></div>
+    <p class="note">How it's made: these pieces were created in Blender with an AI-assisted workflow, then refined, optimized and rendered by hand. If you need work made without AI tools, say so before ordering and I'll confirm my workflow first.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="in">
+    <div class="cmp" id="c2" style="--x:56%;aspect-ratio:21/9">
+      <img src="img/Generator_03_Wireframe.jpg" alt="Diesel generator wireframe">
+      <img class="top" src="img/Generator_01_Hero.jpg" alt="Diesel generator final render">
+      <div class="bar"></div><div class="corner"></div>
+      <span class="lb l1">Wireframe</span><span class="lb l2">Final render</span>
+      <input type="range" id="r2" min="0" max="100" value="56" aria-label="Compare generator wireframe and final render">
+    </div>
+    <p class="cap">Diesel generator set: engine, radiator, exhaust and control panel built as separate parts.</p>
+  </div>
+</section>
+
+<section class="band engines" id="process">
+  <div class="in">
+    <p class="eye">How it works</p>
+    <h2>From idea to in-game</h2>
+    <div class="steps">
+      <div class="step"><b>01</b><h3>Brief</h3><p>Send references, size, style and your engine. I confirm the price before starting.</p></div>
+      <div class="step"><b>02</b><h3>Preview</h3><p>You get renders to approve, so changes happen early and cheaply.</p></div>
+      <div class="step"><b>03</b><h3>Revisions</h3><p>I adjust shape, detail or materials from your notes.</p></div>
+      <div class="step"><b>04</b><h3>Delivery</h3><p>Files exported and set up for your engine, with named parts and correct pivots.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="packages">
+  <div class="in">
+    <p class="eye">Packages</p>
+    <h2>Simple pricing</h2>
+    <p class="lead">Starting prices in USD. Larger or more complex models are quoted before you order.</p>
+    <div class="packs">
+      <div class="pack"><h3>Simple prop</h3><span class="d">crate, sign, small part</span><div class="pr">$15</div><span class="d">starting price</span><ul><li>Preview renders</li><li>1 revision</li><li>Export for 1 engine</li></ul></div>
+      <div class="pack hi"><span class="tag">Most popular</span><h3>Detailed prop</h3><span class="d">lamp, door, control box</span><div class="pr">$35</div><span class="d">starting price</span><ul><li>Moving parts on pivots</li><li>2 revisions</li><li>Export for 1 engine</li></ul></div>
+      <div class="pack"><h3>Hero piece</h3><span class="d">machine, generator</span><div class="pr">$75</div><span class="d">starting price</span><ul><li>High-detail and game-ready versions</li><li>3 revisions</li><li>Wireframe presentation renders</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band order engines" id="order">
+  <div class="in">
+    <div>
+      <p class="eye">Commissions open</p>
+      <h2>Ready to order?</h2>
+      <p class="lead">Fill in the commission form with your references, size, style and engine. I'll reply on Discord with a plan and a price before any work starts. New clients pay 50% upfront and 50% before the final files.</p>
+      <div class="btns"><a class="btn p" id="orderBtn" href="https://docs.google.com/forms/d/e/1FAIpQLScLDUtjhVnMeCwePlv3vN3jzN4iXauvM7XQvi3xzfKxjK8XDg/viewform" target="_blank" rel="noopener">Commission me</a></div>
+      <div class="ids"><div><b>faze1unkown</b><span>Discord</span></div><div><b>youssefgaming1980</b><span>Roblox</span></div></div>
+    </div>
+    <div class="shot"><img src="img/FuseBox_03_Detail.jpg" alt="Close-up of fuse box breakers and wiring" width="1280" height="720"></div>
+  </div>
+</section>
+
+<footer><img src="img/logo.png" alt="UnKnoWn" width="1427" height="470"><span>All renders shown are UnKnoWn's portfolio work.</span></footer>
+
+<dialog id="dv" aria-label="Model viewer">
+  <div class="vw">
+    <div class="stage2"><img id="vi" alt=""><button class="nv pv" id="vp" aria-label="Previous image">‹</button><button class="nv nx" id="vn" aria-label="Next image">›</button><button class="x" id="vx" aria-label="Close">✕</button></div>
+    <div class="info"><div><h3 id="vt"></h3><p id="vd"></p></div><span id="vc" style="color:#9fb0bc;font-size:14px"></span></div>
+    <div class="th" id="vth"></div>
+  </div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+{
+const ENGINES=[
+ {k:'roblox',t:'Roblox Studio',s:'MeshParts, ready to script',
+  h:'Ready for Roblox Studio',d:'Imported cleanly with the 3D Importer, sized for Roblox and split so moving parts can be scripted.',
+  f:['FBX','RBXM on request'],
+  l:['Each moving part is its own mesh, with its pivot where it should turn','Triangle count kept within Roblox mesh limits','PBR texture maps ready for SurfaceAppearance','Parts named clearly so scripts can find them'],
+  spec:[['Scale','Matched to Roblox characters'],['Materials','SurfaceAppearance PBR maps'],['Collisions','Simple collision shapes on request'],['Best for','Horror, facility and tycoon games']]},
+ {k:'unity',t:'Unity',s:'Prefab-ready FBX',
+  h:'Ready for Unity',d:'Exported at real-world scale and set up so the model drops straight into your scene as a prefab.',
+  f:['FBX','Textures (PNG)'],
+  l:['1 unit = 1 metre, applied scale and rotation','Pivots placed for doors, levers and wheels','PBR textures for URP or HDRP','Clean hierarchy that turns straight into a prefab'],
+  spec:[['Scale','1 unit = 1 metre'],['Materials','URP or HDRP, metallic workflow'],['Collisions','Simple collision mesh on request'],['Best for','PC and console indie games']]},
+ {k:'unreal',t:'Unreal Engine',s:'Static meshes with packed maps',
+  h:'Ready for Unreal Engine',d:'Exported as static meshes with Unreal-style packed textures, so import is quick and materials stay light.',
+  f:['FBX','ORM packed textures'],
+  l:['Occlusion, roughness and metallic packed into one ORM map','UCX_ collision meshes on request','Pivots set for any part that moves','Correct scale and orientation for Unreal'],
+  spec:[['Scale','Real-world (centimetres)'],['Materials','Base colour, normal, ORM'],['Collisions','UCX_ meshes on request'],['Best for','Realistic and cinematic scenes']]},
+ {k:'other',t:'Other',s:'Godot, Blender, web and more',
+  h:'Ready for any other tool',d:'Using Godot, a web viewer, a render or another engine? I export to the standard formats your tool reads.',
+  f:['OBJ','GLB / glTF','.blend source'],
+  l:['glTF / GLB for Godot, web and AR viewers','OBJ for almost any 3D program','Blender source file with the higher packages','Tell me your tool and I will match its setup'],
+  spec:[['Scale','Matched to your tool'],['Materials','PBR textures included'],['Source file','.blend with higher packages'],['Best for','Godot, web, renders, printing previews']]}
+];
+const items=[
+ {t:'Industrial fuse box',k:'Props',d:'Wall-mounted electrical panel with a hinged door and 100+ separate interior parts: breakers, fuses, terminals and wiring.',i:['FuseBox_01_Hero','FuseBox_02_Open','FuseBox_03_Detail','FuseBox_04_Wireframe']},
+ {t:'Caged bulkhead lamp',k:'Props',d:'Facility wall light with frosted glass, a wire cage and a bulb that glows. About 11k triangles.',i:['BulkheadLamp_01_Hero','BulkheadLamp_02_LightsOn','BulkheadLamp_03_Wireframe']},
+ {t:'Emergency lever box',k:'Props',d:'Hazard-striped lever box with indicator lights. The lever sits on its own pivot. About 2.6k triangles.',i:['LeverBox_01_Hero']},
+ {t:'Pipe gate valve',k:'Machinery',d:'Pipe run with a flanged gate valve and a hand wheel that is its own part, ready to spin. About 8.8k triangles.',i:['PipeValve_01_Hero']},
+ {t:'Rusty steel door',k:'Props',d:'Steel door and frame with wire-glass window, kick plate and rust streaks. About 2.5k triangles.',i:['RustyDoor_01_Hero']},
+ {t:'Diesel generator set',k:'Machinery',d:'High-detail generator with engine, radiator, exhaust and control panel. A lighter game version is available.',i:['Generator_01_Hero','Generator_03_Wireframe']},
+ {t:'Tactical flashlight',k:'Tech',d:'Handheld flashlight with knurled grip, lens and switch as separate parts.',i:['Flashlight_01_Hero']},
+ {t:'Gaming PC',k:'Tech',d:'Showcase PC with RGB fans, cooler and graphics card, rendered product-style.',i:['GamingPC_01_Hero']}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const G=window.gsap&&!still?window.gsap:null;
+
+// compare sliders
+for(const id of ['1','2']){const b=document.getElementById('c'+id),r=document.getElementById('r'+id);const s=()=>b.style.setProperty('--x',r.value+'%');r.addEventListener('input',s);s()}
+
+// engines
+let eng=0;
+try{const v=localStorage.getItem('ukm-engine');if(v!==null&&ENGINES[+v])eng=+v}catch(e){}
+const tabs=document.getElementById('tabs'),panel=document.getElementById('panel');
+const drawTabs=()=>{tabs.innerHTML=ENGINES.map((e,i)=>`<button type="button" class="tab" role="tab" id="tab-${e.k}" aria-selected="${i===eng}" tabindex="${i===eng?0:-1}" data-i="${i}"><i></i><b>${esc(e.t)}</b><span>${esc(e.s)}</span></button>`).join('')};
+const drawPanel=()=>{const e=ENGINES[eng];
+ panel.setAttribute('aria-labelledby','tab-'+e.k);
+ panel.innerHTML=`<div class="box"><h3>${esc(e.h)}</h3><p class="sub">${esc(e.d)}</p><div class="chips">${e.f.map(x=>`<span>${esc(x)}</span>`).join('')}</div><ul class="list">${e.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+ <div class="box"><h3>Setup details</h3><dl class="spec">${e.spec.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl><a class="btn p" href="#order">Order for ${esc(e.t)}</a></div>`;
+ document.getElementById('orderBtn').textContent='Commission me · '+e.t;
+ if(G)G.from(panel.children,{y:24,opacity:0,duration:.55,stagger:.08,ease:'power3.out',clearProps:'all'});
+};
+const pick=i=>{if(i===eng)return;eng=i;try{localStorage.setItem('ukm-engine',String(i))}catch(e){}drawTabs();drawPanel();document.getElementById('tab-'+ENGINES[i].k).focus()};
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)pick(+b.dataset.i)});
+tabs.addEventListener('keydown',e=>{const n=ENGINES.length;if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();pick((eng+1)%n)}if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();pick((eng-1+n)%n)}});
+drawTabs();drawPanel();
+
+// gallery
+const cats=['All',...new Set(items.map(x=>x.k))];let cat='All';
+const grid=document.getElementById('grid'),chips=document.getElementById('chips');
+const drawChips=()=>{chips.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('')};
+const drawGrid=()=>{grid.innerHTML=items.map((x,n)=>cat==='All'||x.k===cat?`<button type="button" class="card" data-n="${n}"><div class="im"><img loading="lazy" src="img/${x.i[0]}.jpg" alt="${esc(x.t)}" width="1280" height="720"></div><span class="n">${x.i.length} view${x.i.length>1?'s':''}</span><div class="t"><h3>${esc(x.t)}</h3><p>${esc(x.k)}</p></div></button>`:'').join('');
+ if(G)G.from('.card',{y:26,opacity:0,duration:.5,stagger:.05,ease:'power3.out',clearProps:'all'})};
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;drawChips();drawGrid()});
+drawChips();drawGrid();
+
+// viewer
+const dv=document.getElementById('dv'),vi=document.getElementById('vi');let cur=0,shot=0;
+const show=()=>{const x=items[cur];vi.src=`img/${x.i[shot]}.jpg`;vi.alt=`${x.t}, view ${shot+1}`;
+ document.getElementById('vt').textContent=x.t;document.getElementById('vd').textContent=x.d;document.getElementById('vc').textContent=`${shot+1} / ${x.i.length}`;
+ document.getElementById('vth').innerHTML=x.i.length>1?x.i.map((n,j)=>`<button type="button" data-j="${j}" aria-current="${j===shot}" aria-label="View ${j+1}"><img src="img/${n}.jpg" alt=""></button>`).join(''):'';
+ const many=x.i.length>1;document.getElementById('vp').hidden=!many;document.getElementById('vn').hidden=!many;
+ if(G)G.from(vi,{opacity:0,scale:1.02,duration:.35,ease:'power2.out',clearProps:'all'})};
+grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;cur=+c.dataset.n;shot=0;show();dv.showModal()});
+const step=d=>{const n=items[cur].i.length;shot=(shot+d+n)%n;show()};
+document.getElementById('vp').onclick=()=>step(-1);document.getElementById('vn').onclick=()=>step(1);document.getElementById('vx').onclick=()=>dv.close();
+document.getElementById('vth').addEventListener('click',e=>{const b=e.target.closest('button');if(b){shot=+b.dataset.j;show()}});
+dv.addEventListener('click',e=>{if(e.target===dv)dv.close()});
+dv.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+
+// intro
+if(G){const tl=G.timeline({defaults:{ease:'power3.out'}});
+ tl.from('nav',{y:-30,opacity:0,duration:.6})
+   .from('.h-a',{y:34,opacity:0,duration:.75,stagger:.09},'-=.3')
+   .from('.h-b',{x:40,opacity:0,duration:.9},'-=.7')
+   .fromTo('#c1',{'--x':'8%'},{'--x':'52%',duration:1.4,ease:'power2.inOut',onComplete:()=>{document.getElementById('r1').value=52}},'-=.4');
+}
+}
+</script>
+</body>
+</html>
